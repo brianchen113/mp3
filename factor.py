@@ -1,10 +1,16 @@
+# Function to find all factors of a number
+def get_factors(n):
+    if n < 1:
+        raise ValueError("n must be a positive integer")
+    factors = []
+    # Check from 1 up to sqrt(n) for efficiency
+    for i in range(1, int(n ** 0.5) + 1):
+        if n % i == 0:
+            factors.append(i)
+            if i != n // i:  # Avoid duplicate for perfect squares
+                factors.append(n // i)
+    return sorted(factors)
 
-
-
-def factor(input):
-        for i in range(1, input):
-            input = int
-            i = int
-            if input / i == int:
-                print(input / i)
-factor(1, input)
+# Main program
+num = int(input("Enter a whole number: "))
+print(f"{num} -> {get_factors(num)}")
