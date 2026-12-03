@@ -13,4 +13,7 @@ def get_factors(n):
 
 # Main program
 num = int(input("Enter a whole number: "))
+if num % 2 ==  int:
+    print("Its even")
 print(f"{num} -> {get_factors(num)}")
+
