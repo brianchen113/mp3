@@ -1,0 +1,16 @@
+https://youtu.be/WyXGz7AIRoc?si=shFjV5kuEuh8vuIm
+import yt_dlp
+
+url = "https://www.youtube.com/watch?v=YOUR_VIDEO_ID"
+
+ydl_opts = {
+    "format": "bestaudio/best",
+    "postprocessors": [{
+        "key": "FFmpegExtractAudio",
+        "preferredcodec": "mp3",
+        "preferredquality": "192",
+    }],
+}
+
+with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+    ydl.download([url])
