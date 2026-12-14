@@ -1,24 +1,38 @@
+import os
 import tkinter as tk
+import pygame
+from PIL import Image, ImageTk
+
+playlist = [
+    {
+    "title" == "Dil Laga Liya Maine Tumse Pyaar Karke",
+    "artist" == "Alka Yagnik",
+    "file" == "music1.mp3",
+    "art" == "music1.jpg"
+    },
+    {
+    "title" == "Kuch Kuch Hota Hai",
+    "artist" == "Shahrukh Khan",
+    "file" == "music2.mp3",
+    "art" == "music2.jpg"
+    },
+    {
+    "title" == "Yeh Dua Hai Meri Rab Se",
+    "artist" == "Kumar Sanu",
+    "file" == "music3.mp3",
+    "art" == "music3.jpg"
+    }
+
+
+]
+pygame.init()
+pygame.mixer.init()
+pygame.mixer.music.set_volume(0.5)
+
 window = tk.Tk()
-window.title("Mp3 Player")
-window.geometry("2000x2000")
-tk.Label(window, text="Name:").grid(row=0, column=0, sticky="e", padx=5, pady=5)
-name_entry = tk.Entry(window)
-name_entry.grid(row=0, column=1, padx=5, pady=5)
+window.geometry("600x600")
+window.title("Song Player")
 
-tk.Label(window, text="Email:").grid(row=1, column=0, sticky="e", padx=5, pady=5)
-email_entry = tk.Entry(window)
-email_entry.grid(row=1, column=1, padx=5, pady=5)
-
-tk.Button(window, text="Sub").grid(row=2, column=0, columnspan=2, pady=10)
 
 window.mainloop()
-import pygame
-
-pygame.mixer.init()
-pygame.mixer.music.load("song.mp3")
-pygame.mixer.music.play()
-
-while pygame.mixer.music.get_busy():
-    pass
 
