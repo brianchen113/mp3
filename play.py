@@ -26,48 +26,59 @@ playlist = [
     "art": "music3.jpg"
     }
 ]
-zero = 0
-
-
-    
-def play():
-    song_path = os.path.join(folder, "music", "music1.mp3")
-    art_path  = os.path.join(folder, "music", "music1.jpg")
-    pygame.mixer.music.load(song_path)
-    pygame.mixer.music.play()
-
-def playtwo():
-    song_path = os.path.join(folder, "music", "music2.mp3")
-    pygame.mixer.music.load(song_path)
-    pygame.mixer.music.play()
-def playthree():
-    song_path = os.path.join(folder, "music", "music3.mp3")
-    pygame.mixer.music.load(song_path)
-    pygame.mixer.music.play()
-
-def skip():
-    print(zero)
-    if zero == 1:
-        playtwo()
-    if zero == 2:
-        playthree()
-    if zero == 3:
-        play()
-
-
-
-
-
-pygame.init()
-pygame.mixer.init()
-pygame.mixer.music.set_volume(0.5)
-
+zero = []
 window = tk.Tk()
 window.geometry("600x600")
 window.title("Song Player")
-tk.Button(window, text="Dil Laga Liya Maine Tumse Pyaar Karke - Alka Yagnik", command=play,).pack()
+label = tk.Label(window)
+label.pack()
+def art(x):
+    path = os.path.join(folder, "music", x)
+    img = Image.open(path)
+    img = img.resize((300, 300))
+    photo = ImageTk.PhotoImage(img)
+    label.image = photo
+    label.config(image=photo)
+
+def play():
+    zero.append("hi")
+    song_path = os.path.join(folder, "music", "music1.mp3")
+    pygame.mixer.music.load(song_path)
+    pygame.mixer.music.play()
+    art("music1.jpg")
+    print(playlist[0])
+
+def playtwo():
+    zero.append("hip")
+    song_path = os.path.join(folder, "music", "music2.mp3")
+    pygame.mixer.music.load(song_path)
+    pygame.mixer.music.play()
+    art("music2.jpg")
+    print(playlist[1])
+
+def playthree():
+    zero.append("hill")
+    song_path = os.path.join(folder, "music", "music3.mp3")
+    pygame.mixer.music.load(song_path)
+    pygame.mixer.music.play()
+    art("music3.jpg")
+    print(playlist[2])
+
+def skip():
+    lastzero = zero[-1] 
+    if lastzero == "hi":
+        playtwo()
+    if lastzero == "hip":
+        playthree()
+    if lastzero == "hill":
+        play()  
+
+pygame.init()
+pygame.mixer.init()
+pygame.mixer.music.set_volume(1)
+tk.Button(window, text="Dil Laga Liya Maine Tumse Pyaar Karke - Alka Yagnik", command=play).pack()
 tk.Button(window, text="Kuch Kuch Hota Hai - Shahrukh Khan", command=playtwo).pack()
-tk.Button(window, text="Yeh Dua Hai Meri Rab Se - Kumar Sanu", command=playthree).pack()
+tk.Button(window, text="Yeh Dua Hai Meri Rab Se - Kumar Sanu", command=playthree,).pack()
 tk.Button(window, text="Skip Song", command=skip).pack()
 window.mainloop()
 
